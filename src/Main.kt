@@ -121,6 +121,7 @@ class Song(
 }
 //perfil de internet
  */
+/*
 fun main() {
     val amanda = Person("Amanda", 33, "play tennis", null)
     val atiqah = Person("Atiqah", 28, "climb", amanda )
@@ -148,4 +149,78 @@ class Person (
         }
     println()
     }
+}
+
+========================================================================================================================
+========================================================================================================================
+ */
+/*
+//telefonos pegables
+fun main() {
+    val myFoldablePhone = FoldablePhone()
+
+    // Intentar encender mientras está plegado
+    myFoldablePhone.switchOn()
+    myFoldablePhone.checkPhoneScreenLight()
+
+    // Desplegar y volver a intentar
+    myFoldablePhone.unfold()
+    myFoldablePhone.switchOn()
+    myFoldablePhone.checkPhoneScreenLight()
+
+    // Volver a plegar
+    myFoldablePhone.fold()
+    myFoldablePhone.switchOff()
+    myFoldablePhone.checkPhoneScreenLight()
+}
+
+open class Phone(var isScreenLightOn: Boolean = false) {
+
+    open fun switchOn() {
+        isScreenLightOn = true
+    }
+
+    fun switchOff() {
+        isScreenLightOn = false
+    }
+
+    fun checkPhoneScreenLight() {
+        val phoneScreenLight = if (isScreenLightOn) "on" else "off"
+        println("The phone screen's light is $phoneScreenLight.")
+    }
+}
+
+class FoldablePhone(
+    var isFolded: Boolean = true
+) : Phone() {
+
+    override fun switchOn() {
+        if (!isFolded) {
+            isScreenLightOn = true
+        }
+    }
+
+    fun fold() {
+        isFolded = true
+    }
+
+    fun unfold() {
+        isFolded = false
+    }
+}
+========================================================================================================================
+========================================================================================================================
+ */
+//subasta especial
+fun main() {
+    val winningBid = Bid(5000, "Private Collector")
+
+    println("Item A is sold at ${auctionPrice(winningBid, 2000)}.")
+    println("Item B is sold at ${auctionPrice(null, 3000)}.")
+}
+
+class Bid(val amount: Int, val bidder: String)
+
+fun auctionPrice(bid: Bid?, minimumPrice: Int): Int {
+    return bid?.amount ?: minimumPrice
 }
